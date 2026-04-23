@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+        .label{
+        background:#ffffff;
+        color:#1f2a44;
+        text-align:left;
+        font-weight:bold;
+        white-space:nowrap;
+    }
+
+    .green{
+        background:#8bc47c;
+        color:#102910;
+    }
+
+    .red{
+        background:#d96b6b;
+        color:#2b0000;
+    }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">Logistic Regression</h1>
+    <div class="container mt3" style="line-height: 2.5rem;">
+
+       <P>
+              In our previous classes, every prediction was a <b>number:</b>
+       </P>
+       <ul>
+              <li>This student's pocket money will be $100</li>
+<li>This person will burn 340 calories</li>
+
+       </ul>
+       <p>
+              But many real-world questions don't have numerical answers. They have <b>yes or no</b> answers:
+       </p>
+       <ul>
+              <li>Will this student pass or fail?</li>
+<li>Is this email spam or not spam?</li>
+<li>Is this transaction fraudulent or legitimate?</li>
+
+       </ul>
+       <p>
+              These are <b style="color: blueviolet;">classification problems</b>, and they need a completely different approach. Today, we will learn <b style="color: blueviolet;">Logistic Regression</b>, which is the a common method used for this type of problem
+<br><br><b style="color: red;">What is Logistic Regression?</b>
+<br>Logistic Regression is a Machine Learning algorithm used to predict categories (like pass or fail) instead of numbers.
+
+       </p>
+        <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Why Can't We Just Use Linear Regression?</u></h2>
+       <p>
+       This is a great question, and the answer is really important to understand.
+<br>Let's say we want to predict whether a student passes (1) or fails (0) based on how many hours they studied.
+<br>Here is some simple data:
+
+       </p>
+       <table style="font-size: 1.4rem;width: 60%;">
+              <thead>
+                    <tr>
+                     <th>Hours Studied</th>
+                     <th>Result</th>
+                    </tr>
+              </thead>
+              <tbody>
+                     <tr>
+                            <td>1</td>
+                            <td>0 (Fail)</td>
+                     </tr>
+                     <tr>
+                            <td>2</td>
+                            <td>0 (Fail)</td>
+                     </tr>
+                     <tr>
+                            <td>3</td>
+                            <td>0 (Fail)</td>
+                     </tr>
+                     <tr>
+                            <td>5</td>
+                            <td>1 (Pass)</td>
+                     </tr>
+                     <tr>
+                            <td>6</td>
+                            <td>1 (Pass)</td>
+                     </tr>
+                     <tr>
+                            <td>7</td>
+                            <td>1 (Pass)</td>
+                     </tr>
+              </tbody>
+       </table>
+
+       <p>
+        If we use Linear Regression on this data, it would draw a straight line through the 0s and 1s. Let's think about what happens:
+       </p>
+       <ul>
+        <li>For a student who studied 4 hours, it might predict <b>0.5</b>, but what does 0.5 mean? There's no such thing as "half a pass"!</li>
+<li>For a student who studied 10 hours, it might predict <b>1.4</b>, but our only valid answers are 0 and 1!</li>
+<li>For a student who studied 0 hours, it might predict <b>-0.3</b>, a negative number, which makes no sense.</li>
+       </ul>
+       <p>
+        <b>Linear Regression</b> produces any number from −∞ to +∞. But in this problem, we only want answers that make sense for two categories:
+       </p>
+       <p style="text-align:center;">
+         <b>
+            Pass (1) or Fail (0)
+         </b>
+       </p>
+
+       <br><br><h2 style="color: rgb(221, 56, 38); text-align: center;"><u>What Are We Building Today?</u></h2>
+       <p>
+        Today, we will build a Machine Learning model that can <b>predict whether a student will pass or fail</b>.
+<br>
+To make this prediction, the model will learn from two inputs:
+
+       </p>
+       <ul>
+        <li><b>Hours studied</b></li>
+<li><b>Previous test score</b></li>
+
+       </ul>
+
+       <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Building a Model to Predict Pass or Fail</u></h2>
+       
+       <p>
+        Now that we know what we want to predict, let’s start building our model step by step.
+<br>We will use Python and a library called <b style="color: blueviolet;">scikit-learn</b> to build our model and make predictions.
+<br><br><b style="color: rgb(52, 130, 104);">Step 1: Upload and Load the Data</b>
+<br>Let’s start by loading the dataset that contains our data.
+<br>First, we import <b style="color: blueviolet;">files</b> from <b>google.colab</b>.
+<br><b style="color: blueviolet;">files (from google.colab):</b> Allows us to <b>upload files directly through code</b>
+<br><img width="30%" src="./images/Image_1.png" alt="">
+<br><br>Now, we will use the <b>upload()</b> function of the <b>files</b> module.
+<br><b style="color: blueviolet;">upload():</b> Opens a file picker to upload files from your computer into Colab
+<br><b style="color: rgb(34, 172, 34);"><u><i>Syntax:</i></u></b>
+<br>uploaded = files.upload()
+<br><img width="32%" src="./images/Image_2.png" alt="">
+<br><br>Now, let’s load the dataset using pandas. Let’s begin by importing <b>pandas</b>.
+<br><img width="32%" src="./images/Image_3.png" alt="">
+
+
+
+<br><br>We will read the CSV file using the <b style="color: blueviolet;">read_csv()</b> function of the pandas library.
+<br<img width="40%" src="./images/Image_4.png" alt="">
+<br><br><b>Good habits when loading data:</b>
+
+       </p>
+
+       <ul>
+        <li>Always check df.shape — know how much data you have
+              <br><img width="20%" src="./images/Image_5.png" alt="">
+        </li>
+
+<br><li>Always run df.isnull().sum() — find missing values early
+       <br><img width="25%" src="./images/Image_6.png" alt="">
+</li>
+
+<br><li>Always look at df.head() — make sure the data loaded correctly
+       <br><img width="35%" src="./images/Image_7.png" alt="">
+</li>
+
+<br><li><b>hours_studied:</b> Number of hours studied</li>
+<li><b>previous_score:</b> Score in the previous test</li>
+<li><b>passed:</b> Output <b>(1 = Pass, 0 = Fail)</b></li>
+       </ul>
+
+       <p>
+        <b style="color: rgb(52, 130, 104);">Step 2: Explore the Data</b>
+<br>Let's check our data carefully before building anything.
+<br><b>Next, let's check the class distribution.</b> This is something new and important for classification problems.
+<br><img width="33%" src="./images/Image_8.png" alt="">
+<br><br><b>df['passed'].value_counts()</b> counts how many students are in each class. We always check this because if we had 190 passes and only 10 fails, the model could achieve 95% accuracy just by predicting "pass" for everyone without learning anything at all. That would be very misleading!
+<br>Our dataset has more passes than fails, <b>144 vs 56</b>. That is a realistic distribution for an exam, and the model will still learn well from it.
+
+
+
+
+
+
+
+<br><br><b style="color: rgb(52, 130, 104);">Step 3: Visualise the Data</b>
+<br>Before building the model, let’s look at the data visually.
+<br><img width="80%" src="./images/Image_9.png" alt="">
+<br>From the scatter plots, we can observe how each input variable relates to whether a student passes or fails:
+
+       </p>
+
+       <ul>
+        <li>The <b>hours studied vs pass/fail</b> graph shows a clear pattern.
+ <br>Students who study more tend to pass, while those who study less are more likely to fail.
+ <br>This means hours studied is an important factor.</li>
+<li>The <b>previous score vs pass/fail</b> graph also shows a strong pattern.
+ <br>Students with higher previous scores are more likely to pass, while lower scores are often associated with failing.</li>
+       </ul>
+
+       <p>
+        <b style="color: rgb(52, 130, 104);">Step 4: Prepare the Data</b>
+<br>Just like we did in our previous classes, we separate inputs and outputs, then split them into training and test sets.
+<br><b>First, let's separate X and y.</b>
+<br><img width="40%" src="./images/Image_10.png" alt="">
+<br><b>X</b> gets both input columns using double brackets. <b>y</b> gets the passed column, notice it contains only 0s and 1s, not continuous numbers. That is the defining feature of a classification problem.
+<br><b>Now let's split into training and test sets.</b>
+<br>We will split the data into:
+
+       </p>
+       <ul>
+        <li><b>Training Set:</b> Used to <b>train the model</b></li>
+<li><b>Test Set:</b> Used to <b>evaluate the model</b></li>
+       </ul>
+       <p>
+        To split the data, we use <b style="color: blueviolet;">train_test_split</b> from <b>sklearn.model_selection</b>.
+<br><img width="55%" src="./images/Image_11.png" alt="">
+<br><br><b style="color: blueviolet;">train_test_split():</b> Automatically splits data into <b>training and test sets</b>
+
+
+
+<br><b style="color: rgb(34, 172, 34);"><u><i>Syntax:</i></u></b>
+<br>X_train, X_test, y_train, y_test = train_test_split(X, y, test_size, random_state)
+
+       </p>
+       <ul>
+        <li><b>X (DataFrame):</b> Input data to split</li>
+<li><b>y (Series):</b> Output data to split</li>
+<li><b>test_size (float):</b> Fraction of data for the test set — e.g., 0.20 means 20%</li>
+<li><b>random_state (int):</b> Fixes the random shuffle so results are the same every time you run the code</li>
+<img width="50%" src="./images/Image_12.png" alt="">
+       </ul>
+
+       <p>
+        We use test_size=0.2 — keeping 20% (40 students) for testing and 80% (160 students) for training.
+<br><br><b style="color: rgb(52, 130, 104);">Step 5: Scale the Features</b>
+<br>Before we train our model, there is an important step we need to take: scaling our input features.
+<br>We learned in our previous class that different features can have very different ranges. In our dataset:
+
+       </p>
+
+       <ul>
+        <li>hours_studied has values roughly between 1 and 10</li>
+<li>previous_score has values roughly between 30 and 100</li>
+
+       </ul>
+
+       <p>
+        Because of this, previous_score could dominate the model simply because of its larger scale, not because it is actually more important.
+<br>Feature scaling solves this problem by bringing all input features to a similar range, so the model can treat them more fairly.
+<br>We will use <b>StandardScaler</b> from the <b>sklearn.preprocessing</b> library, just like we did in our previous class.
+<br>Let's import StandardScaler.
+<br><img width="50%" src="./images/Image_13.png" alt="">
+
+<br><br>Now, let's create an object of <b>StandardScaler</b>.
+<br><img width="35%" src="./images/Image_14.png" alt="">
+
+
+<br><br>Now, let's scale our training data using the <b>fit_transform()</b> method.
+<br><img width="45%" src="./images/Image_15.png" alt="">
+
+<br><br><b>scaler.fit_transform(X_train)</b> does two things in one step. It first learns how the training data should be adjusted, and then immediately applies that adjustment to the data.
+<br>Now, let's scale our test data using the transform() method.
+<br><img width="40%" src="./images/Image_16.png" alt="">
+<br><br><b>scaler.transform(X_test)</b> only applies the transformation using the values already learned from training — it does not relearn anything from the test data.
+
+
+
+
+
+<br>
+<br><b style="color: rgb(52, 130, 104);">Step 6: Build and Train the Model</b>
+<br>Now, let's create and train our Logistic Regression model. We will import <b style="color: blueviolet;">LogisticRegression</b> from <b style="color: blueviolet;">sklearn.linear_model</b>.
+<br><img width="50%" src="./images/Image_17.png" alt=""><br>
+<br>LogisticRegression() → Used to build classification models
+<br><b>First, let's create an empty model.</b>
+<br><img width="35%" src="./images/Image_18.png" alt=""><br>
+<br><b>Now let's train it on the training set.</b>
+<br>Now, we train the model using the <b style="color: blueviolet;">fit()</b> method.
+<br><b style="color: blueviolet;">fit():</b> It takes the input data and output values and learns the relationship between them.
+<br><b style="color: rgb(34, 172, 34);"><u><i>Syntax:</i></u></b>
+<br>model.fit(X_train, y_train)
+
+       </p>
+
+       <ul>
+        <li><b>model:</b> The Logistic Regression model</li>
+<li><b>X_train:</b> Training input data</li>
+<li><b>y_train:</b> Actual output values</li>
+<img width="30%" src="./images/Image_19.png" alt="">
+       </ul>
+
+       <p>
+        
+<b>model.fit(X_train, y_train)</b> trains the model — the process looks identical to <b>LinearRegression</b>. scikit-learn keeps the interface consistent on purpose, so once you know the pattern for one model, you know it for all of them!
+
+
+
+<br>
+<br><b style="color: rgb(52, 130, 104);">Step 7: Making Predictions</b>
+<br>Now that our model is trained, we can use it to make predictions. We use model.predict()
+<br><b style="color: blueviolet;">model.predict()</b> gives a direct answer — 0 (fail) or 1 (pass). Internally it computes the probability for each student and returns 0 if the probability is below 0.5, or 1 if it is 0.5 or above.
+<br><img width="50%" src="./images/Image_20.png" alt="">
+<br>
+<br><b style="color: rgb(52, 130, 104);">Step 8: Evaluating the Model</b>
+<br>Now that our model has made predictions, we need to check how well it is performing.
+<br>We will import the following functions from <b style="color: blueviolet;">sklearn.metrics:</b>
+       </p>
+
+       <ul>
+        <li><b>accuracy_score →</b> To measure how many predictions are <b>correct</b></li>
+<li><b>confusion_matrix →</b> To understand <b>errors</b></li>
+<img width="60%" src="./images/Image_21.png" alt="">
+       </ul>
+       <p>
+        <b style="color: blueviolet;">Accuracy Score</b>
+<br><b>Accuracy</b> is the simplest metric — it tells us what percentage of all predictions were correct.
+<br><b style="color: blueviolet;">accuracy_score():</b> It calculates the <b>fraction of correct predictions</b>.
+<br><b style="color: rgb(34, 172, 34);"><u><i>Syntax:</i></u></b>
+<br>accuracy_score(actual_values, predicted_values)
+
+       </p>
+       <ul>
+        <Li><b>actual_values:</b> The real output values <b>(y_test)</b></Li>
+<Li><b>predicted_values:</b> The values predicted by the model <b>(y_pred)</b></Li>
+<img width="60%" src="./images/Image_22.png" alt="">
+       </ul>
+       <p>
+        <b style="color: blueviolet;">Confusion Matrix</b>
+<br>Accuracy tells us the overall score, but it doesn't tell us where the model is going wrong. The <b>confusion matrix</b> does.
+<br>Before we look at the code, let's understand what it shows. The confusion matrix is a 2×2 table that breaks every prediction into one of four categories:
+       </p>
+
+       <table style="font-size: 1.4rem;width: 60%;">
+    <tr>
+        <th></th>
+        <th>Predicted: Fail <span class="small">(0)</span></th>
+        <th>Predicted: Pass <span class="small">(1)</span></th>
+    </tr>
+
+    <tr>
+        <td class="label">Actual: Fail (0)</td>
+        <td class="green">True Negative ✓</td>
+        <td class="red">False Positive ✗</td>
+    </tr>
+
+    <tr>
+        <td class="label">Actual: Pass (1)</td>
+        <td class="red">False Negative ✗</td>
+        <td class="green">True Positive ✓</td>
+    </tr>
+</table>
+
+
+       <ul>
+
+        <li><b>True Negative (TN):</b> Model predicted Fail, student actually Failed — correct!</li>
+<li><b>True Positive (TP):</b> Model predicted Pass, student actually Passed — correct!</li>
+<li><b>False Positive (FP):</b> Model predicted Pass, student actually Failed — wrong!<br> (We told them they'd pass, but they didn't)</li>
+<li><b>False Negative (FN):</b> Model predicted Fail, student actually Passed — wrong! <br>(We said they'd fail, but they actually passed)</li>
+       </ul>
+
+       <p>
+        <b style="color: blueviolet;">confusion_matrix():</b> It shows how many predictions were correct and where the model made mistakes.
+<br><b style="color: rgb(34, 172, 34);"><u><i>Syntax:</i></u></b>
+<br>confusion_matrix(actual_values, predicted_values)
+
+       </p>
+
+       <ul>
+        <li><b>actual_values:</b> The real output values <b>(y_test)</b></li>
+<li><b>predicted_values:</b> The values predicted by the model <b>(y_pred)</b></li>
+       </ul>
+
+       <p>
+        <b>Let's compute it.</b>
+<br><img width="55%" src="./images/Image_23.png" alt="">
+<br>Our model made 6 mistakes out of 40 — 1 false positive, and 5 false negatives.
+
+       </p>
+
+       <p>
+         <b style="color: rgb(52, 130, 104);">Step 9: Make a Prediction for User Input</b>
+<br>Now let’s make our model interactive. Instead of using fixed values, we will ask the user to enter their own details and predict whether the student will <b>pass or fail</b>.
+<br><b><i>Remember:</i></b> any new data we give to the model must be in the <b>same format as the training data</b>. We do not retrain the model; we only use it to make predictions.
+<br><img width="45%" src="./images/Image_24.png" alt="">
+<br><br><b>What this code does:</b>
+
+       </p>
+
+       <ul>
+        <li><b>input()</b> takes values from the user as text</li>
+<li><b>float()</b> converts those values into numbers so the model can understand them</li>
+<li><b>[[hours, score]]</b> creates a 2D list, which is the format the model expects</li>
+<li><b>scaler.transform()</b> scales the input using the same values learned from the training data</li>
+<li><b>model.predict()</b> uses the trained model to predict the output (0 or 1)</li>
+<li><b>prediction[0]</b> gives the final result:
+    <ul>
+        <li>1 → Passed</li>
+<li>0 → Failed</li>
+
+    </ul>
+</li>
+       </ul>
+
+       <p>
+        <b>Output:</b>
+        <br><img width="50%" src="./images/Image_25.gif" alt="">
+       </p>
+
+
+
+    </div>
+
+    <!-- Modals -->
+    <br><br>
+
+<script>
+        // Example error message that looks like HTML
+        const errorMessage = "<actual error message>";
+
+        // Correct way: use textContent to avoid HTML parsing
+        document.getElementById("errorBox").textContent = errorMessage;
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
